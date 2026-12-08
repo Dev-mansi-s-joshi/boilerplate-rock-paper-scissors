@@ -1,10 +1,24 @@
-# The example function below keeps track of the opponent's history and plays whatever the opponent played two plays ago. It is not a very good player so you will need to change the code to pass the challenge.
+def player(prev_play, opponent_history=[], play_order={}):
+    if not prev_play:
+        prev_play = 'R'
 
-def player(prev_play, opponent_history=[]):
     opponent_history.append(prev_play)
+    prediction = 'P'
 
-    guess = "R"
-    if len(opponent_history) > 2:
-        guess = opponent_history[-2]
+    n = 5
+    if len(opponent_history) > n:
+        pattern = "".join(opponent_history[-n:])
+        seq = "".join(opponent_history[-(n + 1):])
+        play_order[seq] = play_order.get(seq, 0) + 1
 
-    return guess
+        possible = [pattern + "R", pattern + "P", pattern + "S"]
+        predict = max(possible, key=lambda key: play_order.get(key, 0))
+
+        if predict[-1] == "P":
+            prediction = "S"
+        elif predict[-1] == "R":
+            prediction = "P"
+        elif predict[-1] == "S":
+            prediction = "R"
+
+    return prediction
